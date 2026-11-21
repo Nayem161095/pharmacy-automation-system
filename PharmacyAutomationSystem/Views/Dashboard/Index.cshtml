@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Dashboard</h1>
+        <p class="text-muted mb-0">Pharmacy overview</p>
+    </div>
+    <span class="badge text-bg-success">Starter project</span>
+</div>
+<div class="row g-3">
+    <div class="col-sm-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><p class="text-muted mb-1">Medicines</p><h2>@ViewBag.MedicineCount</h2></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><p class="text-muted mb-1">Suppliers</p><h2>@ViewBag.SupplierCount</h2></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><p class="text-muted mb-1">Low stock</p><h2>@ViewBag.LowStockCount</h2></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><p class="text-muted mb-1">Expired</p><h2>@ViewBag.ExpiredCount</h2></div></div></div>
+</div>
+<div class="alert alert-info mt-4">
+    <strong>Next step:</strong> Implement your assigned module. The navigation links for Medicines, Sales, Suppliers and Stock will work after those members add their controllers and views.
+</div>
