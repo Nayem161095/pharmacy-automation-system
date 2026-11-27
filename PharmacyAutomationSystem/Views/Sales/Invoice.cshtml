@@ -1,0 +1,73 @@
+﻿@model PharmacyAutomationSystem.Models.Sale
+
+@{
+    ViewData["Title"] = "Invoice " + Model.InvoiceNumber;
+}
+
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="d-flex justify-content-between align-items-center mb-3 d-print-none">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Sales List</a>
+        <div>
+            <a asp-action="Create" class="btn btn-outline-primary me-2">+ New Sale</a>
+            <button onclick="window.print()" class="btn btn-success">Print Invoice</button>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between border-bottom pb-3 mb-3">
+                <div>
+                    <h3 class="mb-1 text-primary">Pharmacy Automation System</h3>
+                    <p class="text-muted mb-0">Official Customer Sales Receipt</p>
+                </div>
+                <div class="text-end">
+                    <h5 class="mb-1">INVOICE</h5>
+                    <div class="fw-semibold">@Model.InvoiceNumber</div>
+                    <small class="text-muted">@Model.SaleDate.ToString("dd MMM yyyy, hh:mm tt")</small>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <strong>Customer:</strong>
+                <span>@(string.IsNullOrWhiteSpace(Model.CustomerName) ? "Walk-in Customer" : Model.CustomerName)</span>
+            </div>
+
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Medicine Name</th>
+                        <th class="text-end">Unit Price</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-end">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int sl = 1;
+                    }
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@(sl++)</td>
+                            <td>@(item.Medicine?.Name ?? "Medicine #" + item.MedicineId)</td>
+                            <td class="text-end">৳ @item.UnitPrice.ToString("N2")</td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-end">৳ @item.Subtotal.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="4" class="text-end">Grand Total</th>
+                        <th class="text-end text-primary fs-5">৳ @Model.TotalAmount.ToString("N2")</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="text-center text-muted mt-4 pt-2 border-top">
+                <small>Thank you for your purchase! Stock has been updated automatically.</small>
+            </div>
+        </div>
+    </div>
+</div>

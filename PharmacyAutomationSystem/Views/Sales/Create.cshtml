@@ -1,0 +1,173 @@
+﻿@using PharmacyAutomationSystem.Models
+
+@{
+    ViewData["Title"] = "New Sale / Billing";
+    var medicines = ViewBag.Medicines as List<Medicine> ?? new List<Medicine>();
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-0">Create New Bill</h2>
+            <small class="text-muted">Select medicines and quantities to generate a customer invoice</small>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Sales</a>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="customerName" class="form-label fw-semibold">Customer Name (Optional)</label>
+                        <input type="text" id="customerName" name="customerName" class="form-control" placeholder="Walk-in Customer" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Billing Date</label>
+                        <input type="text" class="form-control" value="@DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")" readonly />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Medicine Items</span>
+                <button type="button" id="addRowBtn" class="btn btn-sm btn-success">+ Add Medicine</button>
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0" id="itemsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 42%;">Medicine</th>
+                            <th style="width: 15%;" class="text-center">In Stock</th>
+                            <th style="width: 15%;" class="text-end">Unit Price</th>
+                            <th style="width: 13%;">Quantity</th>
+                            <th style="width: 15%;" class="text-end">Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsBody">
+                        <tr class="item-row">
+                            <td>
+                                <select name="medicineIds" class="form-select medicine-select" required>
+                                    <option value="">-- Select Medicine --</option>
+                                    @foreach (var med in medicines)
+                                    {
+                                        <option value="@med.MedicineId"
+                                                data-price="@med.SellingPrice"
+                                                data-stock="@med.Quantity">
+                                            @med.Name (@med.BatchNumber)
+                                        </option>
+                                    }
+                                </select>
+                            </td>
+                            <td class="text-center align-middle stock-cell">-</td>
+                            <td class="text-end align-middle price-cell">0.00</td>
+                            <td>
+                                <input type="number" name="quantities" class="form-control qty-input" min="1" value="1" required />
+                            </td>
+                            <td class="text-end align-middle fw-semibold subtotal-cell">0.00</td>
+                            <td class="text-center align-middle">
+                                <button type="button" class="btn btn-sm btn-outline-danger remove-row-btn" title="Remove">X</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-end align-items-center">
+                <h4 class="mb-0">Grand Total: <span class="text-primary">৳ <span id="grandTotal">0.00</span></span></h4>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary px-4">Complete Sale &amp; Generate Invoice</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function recalculateRow(row) {
+            const select = row.querySelector('.medicine-select');
+            const qtyInput = row.querySelector('.qty-input');
+            const stockCell = row.querySelector('.stock-cell');
+            const priceCell = row.querySelector('.price-cell');
+            const subtotalCell = row.querySelector('.subtotal-cell');
+
+            const selectedOption = select.options[select.selectedIndex];
+            const price = parseFloat(selectedOption?.getAttribute('data-price')) || 0;
+            const stock = parseInt(selectedOption?.getAttribute('data-stock')) || 0;
+            const qty = parseInt(qtyInput.value) || 0;
+
+            if (select.value) {
+                stockCell.textContent = stock;
+                qtyInput.max = stock;
+            } else {
+                stockCell.textContent = '-';
+                qtyInput.removeAttribute('max');
+            }
+
+            const subtotal = price * qty;
+            priceCell.textContent = price.toFixed(2);
+            subtotalCell.textContent = subtotal.toFixed(2);
+
+            recalculateGrandTotal();
+        }
+
+        function recalculateGrandTotal() {
+            let total = 0;
+            document.querySelectorAll('.subtotal-cell').forEach(cell => {
+                total += parseFloat(cell.textContent) || 0;
+            });
+            document.getElementById('grandTotal').textContent = total.toFixed(2);
+        }
+
+        document.getElementById('itemsBody').addEventListener('change', function (e) {
+            if (e.target.classList.contains('medicine-select') || e.target.classList.contains('qty-input')) {
+                recalculateRow(e.target.closest('tr'));
+            }
+        });
+
+        document.getElementById('itemsBody').addEventListener('input', function (e) {
+            if (e.target.classList.contains('qty-input')) {
+                recalculateRow(e.target.closest('tr'));
+            }
+        });
+
+        document.getElementById('addRowBtn').addEventListener('click', function () {
+            const tbody = document.getElementById('itemsBody');
+            const firstRow = tbody.querySelector('.item-row');
+            const newRow = firstRow.cloneNode(true);
+
+            newRow.querySelector('.medicine-select').value = '';
+            newRow.querySelector('.stock-cell').textContent = '-';
+            newRow.querySelector('.price-cell').textContent = '0.00';
+            newRow.querySelector('.qty-input').value = 1;
+            newRow.querySelector('.qty-input').removeAttribute('max');
+            newRow.querySelector('.subtotal-cell').textContent = '0.00';
+
+            tbody.appendChild(newRow);
+        });
+
+        document.getElementById('itemsBody').addEventListener('click', function (e) {
+            if (e.target.classList.contains('remove-row-btn')) {
+                const rows = document.querySelectorAll('.item-row');
+                if (rows.length > 1) {
+                    e.target.closest('tr').remove();
+                    recalculateGrandTotal();
+                }
+            }
+        });
+    </script>
+}

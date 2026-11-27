@@ -1,0 +1,58 @@
+﻿@model IEnumerable<PharmacyAutomationSystem.Models.Sale>
+
+@{
+    ViewData["Title"] = "Sales & Billing";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-0">Sales &amp; Billing</h2>
+            <small class="text-muted">Manage customer bills and view past invoices</small>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">+ New Sale / Create Bill</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No sales recorded yet. Click <strong>+ New Sale / Create Bill</strong> to create your first invoice.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Date &amp; Time</th>
+                            <th>Customer Name</th>
+                            <th class="text-center">Items</th>
+                            <th class="text-end">Total Amount</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sale in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@sale.InvoiceNumber</td>
+                                <td>@sale.SaleDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                <td>@(string.IsNullOrWhiteSpace(sale.CustomerName) ? "Walk-in Customer" : sale.CustomerName)</td>
+                                <td class="text-center">@sale.Items.Sum(i => i.Quantity)</td>
+                                <td class="text-end fw-semibold">৳ @sale.TotalAmount.ToString("N2")</td>
+                                <td class="text-end">
+                                    <a asp-action="Invoice" asp-route-id="@sale.SaleId" class="btn btn-sm btn-outline-primary">
+                                        View Invoice
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
