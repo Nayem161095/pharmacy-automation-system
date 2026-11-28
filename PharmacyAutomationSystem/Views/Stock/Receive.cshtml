@@ -1,0 +1,46 @@
+﻿@model PharmacyAutomationSystem.Models.StockEntry
+@{
+    ViewData["Title"] = "Receive Stock";
+}
+
+<h2>Receive Stock</h2>
+<form asp-action="Receive" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="SupplierId" class="form-label">Supplier</label>
+        <select asp-for="SupplierId" asp-items="(SelectList)ViewBag.Suppliers" class="form-select">
+            <option value="0">-- Select Supplier --</option>
+        </select>
+        <span asp-validation-for="SupplierId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MedicineId" class="form-label">Medicine</label>
+        <select asp-for="MedicineId" asp-items="(SelectList)ViewBag.Medicines" class="form-select">
+            <option value="0">-- Select Medicine --</option>
+        </select>
+        <span asp-validation-for="MedicineId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="QuantityAdded" class="form-label">Quantity</label>
+        <input asp-for="QuantityAdded" type="number" min="1" class="form-control" />
+        <span asp-validation-for="QuantityAdded" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DateAdded" class="form-label">Date Received</label>
+        <input asp-for="DateAdded" type="date" class="form-control" />
+        <span asp-validation-for="DateAdded" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Note" class="form-label"></label>
+        <input asp-for="Note" class="form-control" />
+        <span asp-validation-for="Note" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Receive</button>
+    <a asp-action="Inventory" class="btn btn-secondary">Cancel</a>
+</form>

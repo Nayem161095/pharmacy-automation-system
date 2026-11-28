@@ -1,0 +1,25 @@
+﻿@model IEnumerable<PharmacyAutomationSystem.Models.StockEntry>
+@{
+    ViewData["Title"] = "Receive History";
+}
+
+<h2>Stock Receive History</h2>
+<p><a asp-action="Inventory" class="btn btn-secondary">Back to Inventory</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Date</th><th>Supplier</th><th>Medicine</th><th>Quantity</th><th>Note</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.DateAdded.ToString("yyyy-MM-dd")</td>
+                <td>@e.Supplier?.Name</td>
+                <td>@e.Medicine?.Name</td>
+                <td>@e.QuantityAdded</td>
+                <td>@e.Note</td>
+            </tr>
+        }
+    </tbody>
+</table>
