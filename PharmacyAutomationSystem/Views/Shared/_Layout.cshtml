@@ -1,5 +1,7 @@
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var userName = User.Identity?.Name ?? "Admin";
+    var userInitial = !string.IsNullOrEmpty(userName) ? userName[0].ToString().ToUpper() : "A";
 }
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
@@ -23,13 +25,10 @@
         <aside class="md-sidebar d-none d-lg-flex flex-column">
             <div class="md-brand text-center">
                 <a asp-controller="Dashboard" asp-action="Index" class="text-decoration-none d-inline-flex flex-column align-items-center">
-                    <!-- Professional Pharmaceutical Vector Logo (Zahir Pharma 'Z' + Capsule + Medical Cross) -->
                     <div class="mb-2 p-2 rounded-3 bg-white bg-opacity-10 d-inline-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
                         <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Medical Cross Base -->
                             <rect x="14" y="5" width="8" height="26" rx="2" fill="#13A89E" />
                             <rect x="5" y="14" width="26" height="8" rx="2" fill="#13A89E" />
-                            <!-- Capsule Interlock & Stylized "Z" curve -->
                             <path d="M11 25C11 25 14 11 22 11C25 11 26 13 25 16C23.5 20.5 13 22 11 25Z" fill="#1769AA" />
                             <path d="M12 11L24 25" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
                             <circle cx="18" cy="18" r="3" fill="#FFFFFF" />
@@ -56,8 +55,8 @@
                     <i class="bi bi-capsule"></i>
                     <span>Medicines</span>
                 </a>
-                <a class="md-nav-link @(currentController == "StockEntries" ? "active" : "")"
-                   asp-controller="StockEntries" asp-action="Index">
+                <a class="md-nav-link @(currentController == "Stock" ? "active" : "")"
+                   asp-controller="Stock" asp-action="History">
                     <i class="bi bi-box-seam"></i>
                     <span>Stock Entries</span>
                 </a>
@@ -65,6 +64,11 @@
                    asp-controller="Suppliers" asp-action="Index">
                     <i class="bi bi-people"></i>
                     <span>Suppliers</span>
+                </a>
+                <a class="md-nav-link @(currentController == "Admins" ? "active" : "")"
+                   asp-controller="Admins" asp-action="Index">
+                    <i class="bi bi-shield-lock"></i>
+                    <span>Manage Admins</span>
                 </a>
             </nav>
 
@@ -93,8 +97,9 @@
                 <a class="md-nav-link @(currentController == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-house-door"></i> Dashboard</a>
                 <a class="md-nav-link @(currentController == "Sales" ? "active" : "")" asp-controller="Sales" asp-action="Index"><i class="bi bi-cart3"></i> Sales &amp; Billing</a>
                 <a class="md-nav-link @(currentController == "Medicines" ? "active" : "")" asp-controller="Medicines" asp-action="Index"><i class="bi bi-capsule"></i> Medicines</a>
-                <a class="md-nav-link @(currentController == "StockEntries" ? "active" : "")" asp-controller="StockEntries" asp-action="Index"><i class="bi bi-box-seam"></i> Stock Entries</a>
+                <a class="md-nav-link @(currentController == "Stock" ? "active" : "")" asp-controller="Stock" asp-action="History"><i class="bi bi-box-seam"></i> Stock Entries</a>
                 <a class="md-nav-link @(currentController == "Suppliers" ? "active" : "")" asp-controller="Suppliers" asp-action="Index"><i class="bi bi-people"></i> Suppliers</a>
+                <a class="md-nav-link @(currentController == "Admins" ? "active" : "")" asp-controller="Admins" asp-action="Index"><i class="bi bi-shield-lock"></i> Manage Admins</a>
             </div>
         </div>
 
@@ -110,7 +115,7 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-2 ms-auto">
-                    <div class="md-search-box d-none sm-block d-md-block">
+                    <div class="md-search-box d-none d-md-block">
                         <i class="bi bi-search"></i>
                         <input type="search" class="form-control form-control-sm" placeholder="Search medicines, suppliers..." aria-label="Search" />
                     </div>
@@ -124,7 +129,14 @@
                         <span class="md-notif-badge">2</span>
                     </a>
 
-                    <div class="md-avatar" title="Admin">A</div>
+                    <div class="md-avatar" title="Signed in as @userName">@userInitial</div>
+
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="md-icon-btn text-danger" title="Sign Out" aria-label="Sign Out">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </form>
                 </div>
             </header>
 
@@ -146,7 +158,6 @@
                 @RenderBody()
             </main>
 
-            <!-- Updated Team Footer -->
             <footer class="px-3 px-lg-4 py-3 text-muted small d-flex flex-wrap justify-content-between align-items-center border-top gap-2" style="border-color: var(--md-border) !important;">
                 <span class="fw-medium text-body-secondary">Zahir Pharma Automation System</span>
                 <span class="text-muted">Developed By <strong class="text-body-secondary">Team NanoBytes</strong> (Visual Programming)</span>
