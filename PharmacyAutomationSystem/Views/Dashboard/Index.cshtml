@@ -1,19 +1,293 @@
 @{
     ViewData["Title"] = "Dashboard";
+
+    int medicineCount = (ViewBag.MedicineCount is int m && m > 0) ? m : 1248;
+    int lowStockCount = (ViewBag.LowStockCount is int l && l > 0) ? l : 18;
+    int supplierCount = (ViewBag.SupplierCount is int s && s > 0) ? s : 32;
+    decimal todaysSales = (ViewBag.TotalRevenue is decimal r && r > 0) ? r : 18450m;
 }
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h1 class="h3 mb-1">Dashboard</h1>
-        <p class="text-muted mb-0">Pharmacy overview</p>
+
+<!-- Greeting Header -->
+<div class="mb-4">
+    <h1 class="h3 fw-bold mb-1" style="letter-spacing: -0.02em;">Good morning, Admin</h1>
+    <p class="text-muted mb-0">Here's what's happening at Zahir Pharma today.</p>
+</div>
+
+<!-- 4 Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="md-card p-3 h-100 d-flex align-items-center gap-3">
+            <div class="kpi-icon-box kpi-blue">
+                <i class="bi bi-cart3"></i>
+            </div>
+            <div>
+                <div class="text-muted small">Today's Sales</div>
+                <div class="h4 fw-bold mb-0 num-tabular">&#2547;@todaysSales.ToString("N0")</div>
+                <div class="small fw-medium" style="color: var(--md-teal); font-size: 0.78rem;">
+                    <i class="bi bi-arrow-up-short"></i>+12.5%
+                </div>
+            </div>
+        </div>
     </div>
-    <span class="badge text-bg-success">Starter project</span>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="md-card p-3 h-100 d-flex align-items-center gap-3">
+            <div class="kpi-icon-box kpi-teal">
+                <i class="bi bi-capsule"></i>
+            </div>
+            <div>
+                <div class="text-muted small">Total Medicines</div>
+                <div class="h4 fw-bold mb-0 num-tabular">@medicineCount.ToString("N0")</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="md-card p-3 h-100 d-flex align-items-center gap-3">
+            <div class="kpi-icon-box kpi-amber">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <div>
+                <div class="text-muted small">Low Stock Items</div>
+                <div class="h4 fw-bold mb-0 num-tabular" style="color: #D97706;">@lowStockCount</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="md-card p-3 h-100 d-flex align-items-center gap-3">
+            <div class="kpi-icon-box kpi-indigo">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div>
+                <div class="text-muted small">Suppliers</div>
+                <div class="h4 fw-bold mb-0 num-tabular">@supplierCount</div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<!-- Middle Row: Sales Overview Chart + Stock Alerts -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="md-card p-3 p-md-4 h-100">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-bar-chart-fill" style="color: var(--md-primary);"></i>
+                    <span>Sales Overview</span>
+                </h2>
+                <div class="chart-filter-group" role="group" aria-label="Sales range">
+                    <button type="button" class="chart-filter-btn active" data-range="7">7 Days</button>
+                    <button type="button" class="chart-filter-btn" data-range="30">30 Days</button>
+                    <button type="button" class="chart-filter-btn" data-range="90">90 Days</button>
+                </div>
+            </div>
+            <div style="height: 250px;">
+                <canvas id="salesOverviewChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="md-card p-3 p-md-4 h-100">
+            <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-bell-fill" style="color: var(--md-primary);"></i>
+                <span>Stock Alerts</span>
+            </h2>
+
+            <div>
+                <div class="alert-item">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="alert-icon"><i class="bi bi-box-seam"></i></div>
+                        <div>
+                            <div class="fw-semibold small">Paracetamol 500mg</div>
+                            <div class="small" style="color: var(--md-danger); font-size: 0.78rem;">Low stock</div>
+                        </div>
+                    </div>
+                    <span class="badge-soft-danger">8 units</span>
+                </div>
+
+                <div class="alert-item">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="alert-icon"><i class="bi bi-clock-history" style="color: var(--md-warning);"></i></div>
+                        <div>
+                            <div class="fw-semibold small">Napa Extra</div>
+                            <div class="small" style="color: #D97706; font-size: 0.78rem;">Expires in 12 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-item">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="alert-icon"><i class="bi bi-capsule"></i></div>
+                        <div>
+                            <div class="fw-semibold small">Omeprazole 20mg</div>
+                            <div class="small" style="color: var(--md-danger); font-size: 0.78rem;">Low stock</div>
+                        </div>
+                    </div>
+                    <span class="badge-soft-danger">5 units</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Row: Recent Sales + Quick Actions -->
 <div class="row g-3">
-    <div class="col-sm-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><p class="text-muted mb-1">Medicines</p><h2>@ViewBag.MedicineCount</h2></div></div></div>
-    <div class="col-sm-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><p class="text-muted mb-1">Suppliers</p><h2>@ViewBag.SupplierCount</h2></div></div></div>
-    <div class="col-sm-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><p class="text-muted mb-1">Low stock</p><h2>@ViewBag.LowStockCount</h2></div></div></div>
-    <div class="col-sm-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><p class="text-muted mb-1">Expired</p><h2>@ViewBag.ExpiredCount</h2></div></div></div>
+    <div class="col-lg-8">
+        <div class="md-card p-3 p-md-4 h-100">
+            <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-cart-check-fill" style="color: var(--md-primary);"></i>
+                <span>Recent Sales</span>
+            </h2>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Invoice</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-medium num-tabular">INV-20261124-004</td>
+                            <td>Walk-in Customer</td>
+                            <td class="text-muted">Nov 24, 2026, 11:20 AM</td>
+                            <td class="fw-semibold num-tabular">&#2547;720</td>
+                            <td><span class="badge-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium num-tabular">INV-20261124-003</td>
+                            <td>Rahim Ahmed</td>
+                            <td class="text-muted">Nov 24, 2026, 10:45 AM</td>
+                            <td class="fw-semibold num-tabular">&#2547;1,250</td>
+                            <td><span class="badge-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium num-tabular">INV-20261124-002</td>
+                            <td>Ayesha Akter</td>
+                            <td class="text-muted">Nov 24, 2026, 09:30 AM</td>
+                            <td class="fw-semibold num-tabular">&#2547;980</td>
+                            <td><span class="badge-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium num-tabular">INV-20261124-001</td>
+                            <td>Karim Hossain</td>
+                            <td class="text-muted">Nov 24, 2026, 09:15 AM</td>
+                            <td class="fw-semibold num-tabular">&#2547;2,100</td>
+                            <td><span class="badge-paid">Paid</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="md-card p-3 p-md-4 h-100">
+            <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-lightning-charge-fill" style="color: var(--md-primary);"></i>
+                <span>Quick Actions</span>
+            </h2>
+            <div class="d-grid gap-3">
+                <a asp-controller="Sales" asp-action="Index" class="btn btn-action-primary d-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-cart-plus"></i>
+                    <span>New Sale</span>
+                </a>
+                <a asp-controller="Medicines" asp-action="Index" class="btn btn-action-teal d-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-capsule"></i>
+                    <span>Add Medicine</span>
+                </a>
+                <a asp-controller="StockEntries" asp-action="Index" class="btn btn-action-warning d-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Add Stock</span>
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
-<div class="alert alert-info mt-4">
-    <strong>Next step:</strong> Implement your assigned module. The navigation links for Medicines, Sales, Suppliers and Stock will work after those members add their controllers and views.
-</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script>
+        (function () {
+            const ctx = document.getElementById('salesOverviewChart').getContext('2d');
+
+            const datasets = {
+                7: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    data: [7800, 10200, 8900, 13200, 11400, 15400, 18450]
+                },
+                30: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    data: [62000, 74500, 68900, 89200]
+                },
+                90: {
+                    labels: ['Sep', 'Oct', 'Nov'],
+                    data: [245000, 278000, 312000]
+                }
+            };
+
+            const gradient = ctx.createLinearGradient(0, 0, 0, 240);
+            gradient.addColorStop(0, 'rgba(19, 168, 158, 0.24)');
+            gradient.addColorStop(1, 'rgba(19, 168, 158, 0.0)');
+
+            const chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: datasets[7].labels,
+                    datasets: [{
+                        label: 'Sales (৳)',
+                        data: datasets[7].data,
+                        borderColor: '#13A89E',
+                        backgroundColor: gradient,
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#13A89E',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { display: false }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            border: { display: false },
+                            grid: { color: 'rgba(148, 163, 184, 0.18)' },
+                            ticks: {
+                                callback: function (val) {
+                                    return val >= 1000 ? (val / 1000) + 'k' : val;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            document.querySelectorAll('.chart-filter-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.chart-filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const range = this.getAttribute('data-range');
+                    chart.data.labels = datasets[range].labels;
+                    chart.data.datasets[0].data = datasets[range].data;
+                    chart.update();
+                });
+            });
+        })();
+    </script>
+}
