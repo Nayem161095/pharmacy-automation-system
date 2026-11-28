@@ -1,0 +1,890 @@
+﻿/* ================================================
+   START - Medicines Module
+   Zahir Pharma Automation System
+   ================================================ */
+
+
+/* ================================================
+   01. MODULE VARIABLES
+   ================================================ */
+
+.medicines-page {
+    --med-primary: var(--md-primary, #1769aa);
+    --med-surface: var(--md-surface, #ffffff);
+    --med-background: var(--md-bg, #f4f7fa);
+    --med-border: var(--md-border, #e2e8f0);
+    --med-text: var(--md-text, #1e293b);
+    --med-muted: #64748b;
+    --med-blue-bg: #eff6ff;
+    --med-blue-border: #bfdbfe;
+    --med-blue-text: #2563eb;
+    --med-blue-hover: #dbeafe;
+    --med-yellow-bg: #fffbeb;
+    --med-yellow-border: #fde68a;
+    --med-yellow-text: #b45309;
+    --med-yellow-hover: #fef3c7;
+    --med-red-bg: #fff1f2;
+    --med-red-border: #fecdd3;
+    --med-red-text: #dc2626;
+    --med-red-hover: #ffe4e6;
+    --med-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    color: var(--med-text);
+    width: 100%;
+    min-width: 0;
+}
+
+
+    /* ================================================
+   02. PAGE HEADINGS
+   ================================================ */
+
+    .medicines-page h3,
+    .medicines-page h4,
+    .medicines-page h5,
+    .medicines-page h6 {
+        letter-spacing: -0.025em;
+    }
+
+    .medicines-page h3 {
+        font-weight: 750;
+    }
+
+    .medicines-page .text-muted {
+        color: var(--med-muted) !important;
+    }
+
+    .medicines-page .text-primary {
+        color: var(--med-primary) !important;
+    }
+
+
+    /* ================================================
+   03. CARDS
+   ================================================ */
+
+    .medicines-page .card {
+        background-color: var(--med-surface);
+        border: 1px solid var(--med-border);
+        border-radius: 12px;
+        color: var(--med-text);
+        box-shadow: var(--med-shadow) !important;
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .medicines-page .card-header {
+        border-bottom: 1px solid var(--med-border);
+        border-radius: 12px 12px 0 0;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+        .medicines-page .card-header h5 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+    .medicines-page .card-footer {
+        border-top: 1px solid var(--med-border);
+        border-radius: 0 0 12px 12px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .medicines-page .card-body {
+        min-width: 0;
+    }
+
+    .medicines-page hr {
+        border-color: var(--med-border);
+        opacity: 1;
+    }
+
+
+    /* ================================================
+   04. STATISTICS CARDS
+   ================================================ */
+
+    .medicines-page .row.g-3 > div > .card.h-100 {
+        position: relative;
+        overflow: hidden;
+        min-height: 135px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .medicines-page .row.g-3 > div > .card.h-100:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09) !important;
+        }
+
+    .medicines-page .card.h-100 .card-body {
+        padding: 18px;
+    }
+
+    .medicines-page .card.h-100 .fs-4 {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background-color: rgba(100, 116, 139, 0.08);
+    }
+
+        .medicines-page .card.h-100 .fs-4.text-primary {
+            background-color: rgba(23, 105, 170, 0.1);
+        }
+
+        .medicines-page .card.h-100 .fs-4.text-success {
+            background-color: rgba(22, 163, 74, 0.1);
+        }
+
+        .medicines-page .card.h-100 .fs-4.text-warning {
+            background-color: rgba(245, 158, 11, 0.12);
+        }
+
+        .medicines-page .card.h-100 .fs-4.text-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+
+    .medicines-page .card.h-100 h3 {
+        font-size: 1.65rem;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .medicines-page .card.h-100 .small {
+        font-weight: 500;
+    }
+
+
+    /* ================================================
+   05. GENERAL BUTTONS
+   ================================================ */
+
+    .medicines-page .btn {
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 550;
+        padding: 9px 15px;
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .medicines-page .btn-primary {
+        --bs-btn-color: #ffffff;
+        --bs-btn-bg: var(--med-primary);
+        --bs-btn-border-color: var(--med-primary);
+        --bs-btn-hover-color: #ffffff;
+        --bs-btn-hover-bg: #12588f;
+        --bs-btn-hover-border-color: #12588f;
+        --bs-btn-active-bg: #104d7c;
+        --bs-btn-active-border-color: #104d7c;
+        --bs-btn-focus-shadow-rgb: 23, 105, 170;
+        box-shadow: 0 2px 5px rgba(23, 105, 170, 0.12);
+    }
+
+        .medicines-page .btn-primary:hover {
+            box-shadow: 0 4px 10px rgba(23, 105, 170, 0.18);
+        }
+
+    .medicines-page .btn-outline-secondary {
+        color: var(--med-muted);
+        border-color: var(--med-border);
+        background-color: var(--med-surface);
+    }
+
+        .medicines-page .btn-outline-secondary:hover {
+            color: var(--med-text);
+            border-color: var(--med-border);
+            background-color: var(--med-background);
+        }
+
+    .medicines-page .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+
+
+    /* ================================================
+   06. VIEW BUTTON
+   ================================================ */
+
+    .medicines-page .btn-outline-primary {
+        background-color: var(--med-blue-bg);
+        border-color: var(--med-blue-border);
+        color: var(--med-blue-text);
+    }
+
+        .medicines-page .btn-outline-primary:hover,
+        .medicines-page .btn-outline-primary:active {
+            background-color: var(--med-blue-hover);
+            border-color: var(--med-blue-border);
+            color: var(--med-blue-text);
+        }
+
+
+    /* ================================================
+   07. EDIT BUTTON
+   ================================================ */
+
+    .medicines-page .btn-outline-warning {
+        background-color: var(--med-yellow-bg);
+        border-color: var(--med-yellow-border);
+        color: var(--med-yellow-text);
+    }
+
+        .medicines-page .btn-outline-warning:hover,
+        .medicines-page .btn-outline-warning:active {
+            background-color: var(--med-yellow-hover);
+            border-color: var(--med-yellow-border);
+            color: var(--med-yellow-text);
+        }
+
+
+    /* ================================================
+   08. DELETE BUTTON
+   ================================================ */
+
+    .medicines-page .btn-outline-danger {
+        background-color: var(--med-red-bg);
+        border-color: var(--med-red-border);
+        color: var(--med-red-text);
+    }
+
+        .medicines-page .btn-outline-danger:hover,
+        .medicines-page .btn-outline-danger:active {
+            background-color: var(--med-red-hover);
+            border-color: var(--med-red-border);
+            color: var(--med-red-text);
+        }
+
+    .medicines-page .btn-danger {
+        --bs-btn-bg: #dc2626;
+        --bs-btn-border-color: #dc2626;
+        --bs-btn-hover-bg: #b91c1c;
+        --bs-btn-hover-border-color: #b91c1c;
+    }
+
+
+    /* ================================================
+   09. TABLE ACTION BUTTONS
+   ================================================ */
+
+    .medicines-page .table .btn-sm {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 33px;
+        height: 33px;
+        padding: 0;
+        border-radius: 7px;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+
+        .medicines-page .table .btn-sm i {
+            line-height: 1;
+        }
+
+    .medicines-page .table td:last-child .gap-1 {
+        gap: 6px !important;
+    }
+
+
+    /* ================================================
+   10. FORM LABELS
+   ================================================ */
+
+    .medicines-page .form-label {
+        font-size: 0.86rem;
+        font-weight: 600 !important;
+        color: var(--med-text);
+        margin-bottom: 7px;
+    }
+
+        .medicines-page .form-label .text-danger {
+            font-size: 0.9rem;
+            margin-left: 2px;
+        }
+
+    .medicines-page form small {
+        display: inline-block;
+        margin-top: 5px;
+        font-size: 0.77rem;
+    }
+
+
+    /* ================================================
+   11. INPUTS AND SELECTS
+   ================================================ */
+
+    .medicines-page .form-control,
+    .medicines-page .form-select {
+        min-height: 42px;
+        border: 1px solid var(--med-border);
+        border-radius: 8px;
+        background-color: var(--med-surface);
+        color: var(--med-text);
+        font-size: 0.88rem;
+        padding: 9px 12px;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .medicines-page .form-select {
+        padding-right: 36px;
+    }
+
+    .medicines-page .form-control::placeholder {
+        color: var(--med-muted);
+        opacity: 0.75;
+    }
+
+    .medicines-page .form-control:hover,
+    .medicines-page .form-select:hover {
+        border-color: #94a3b8;
+    }
+
+    .medicines-page .form-control:focus,
+    .medicines-page .form-select:focus {
+        border-color: var(--med-primary);
+        box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.12);
+        background-color: var(--med-surface);
+        color: var(--med-text);
+    }
+
+    .medicines-page .form-control[readonly],
+    .medicines-page .form-control:disabled {
+        background-color: var(--med-background);
+        color: var(--med-muted);
+        cursor: not-allowed;
+    }
+
+    .medicines-page .input-group-text {
+        background-color: var(--med-background);
+        color: var(--med-muted);
+        border-color: var(--med-border);
+        font-size: 0.9rem;
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+
+    /* ================================================
+   12. FORM VALIDATION
+   ================================================ */
+
+    .medicines-page .input-validation-error {
+        border-color: #ef4444 !important;
+    }
+
+        .medicines-page .input-validation-error:focus {
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+        }
+
+    .medicines-page .field-validation-error {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.78rem;
+        font-weight: 500;
+    }
+
+    .medicines-page .validation-summary-errors {
+        padding: 12px 16px;
+        border: 1px solid var(--med-red-border);
+        border-radius: 8px;
+        background-color: var(--med-red-bg);
+        color: var(--med-red-text) !important;
+        margin-bottom: 20px;
+    }
+
+        .medicines-page .validation-summary-errors ul {
+            margin-bottom: 0;
+            padding-left: 18px;
+        }
+
+    .medicines-page .validation-summary-valid {
+        display: none;
+    }
+
+    .medicines-page .form-check-input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        border-color: #94a3b8;
+    }
+
+        .medicines-page .form-check-input:checked {
+            background-color: var(--med-primary);
+            border-color: var(--med-primary);
+        }
+
+    .medicines-page .form-check-label {
+        cursor: pointer;
+        padding-left: 4px;
+    }
+
+
+    /* ================================================
+   13. MEDICINES TABLE
+   ================================================ */
+
+    .medicines-page .table-responsive {
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .medicines-page .table {
+        --bs-table-bg: var(--med-surface);
+        --bs-table-color: var(--med-text);
+        --bs-table-border-color: var(--med-border);
+        --bs-table-hover-bg: rgba(23, 105, 170, 0.045);
+        --bs-table-hover-color: var(--med-text);
+        --bs-table-striped-bg: rgba(100, 116, 139, 0.035);
+        width: 100%;
+        margin-bottom: 0;
+        font-size: 0.85rem;
+    }
+
+        .medicines-page .table thead th {
+            background-color: var(--med-background);
+            color: var(--med-text);
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--med-border);
+        }
+
+        .medicines-page .table tbody td {
+            padding: 13px 12px;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--med-border);
+        }
+
+        .medicines-page .table tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+            .medicines-page .table tbody tr:last-child td {
+                border-bottom: 0;
+            }
+
+        .medicines-page .table tbody td:nth-child(2) {
+            min-width: 190px;
+        }
+
+        .medicines-page .table td .fw-semibold {
+            font-weight: 650 !important;
+        }
+
+        .medicines-page .table td small {
+            font-size: 0.75rem;
+        }
+
+        .medicines-page .table td .rounded-3.bg-primary-subtle {
+            min-width: 36px;
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .medicines-page .table td.text-nowrap {
+            font-variant-numeric: tabular-nums;
+        }
+
+
+    /* ================================================
+   14. STATUS BADGES
+   ================================================ */
+
+    .medicines-page .badge {
+        font-size: 0.72rem;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 6px 9px;
+        line-height: 1.2;
+    }
+
+        .medicines-page .badge.bg-primary {
+            background-color: var(--med-primary) !important;
+        }
+
+        .medicines-page .badge.bg-success-subtle {
+            background-color: #dcfce7 !important;
+            color: #166534 !important;
+        }
+
+        .medicines-page .badge.bg-warning-subtle {
+            background-color: #fef3c7 !important;
+            color: #92400e !important;
+        }
+
+        .medicines-page .badge.bg-danger-subtle {
+            background-color: #fee2e2 !important;
+            color: #b91c1c !important;
+        }
+
+        .medicines-page .badge.bg-secondary-subtle {
+            background-color: #e2e8f0 !important;
+            color: #475569 !important;
+        }
+
+        .medicines-page .badge.bg-primary-subtle {
+            background-color: #dbeafe !important;
+            color: #1d4ed8 !important;
+        }
+
+
+    /* ================================================
+   15. ALERTS AND NOTIFICATIONS
+   ================================================ */
+
+    .medicines-page .alert {
+        border-radius: 9px;
+        font-size: 0.86rem;
+        padding: 14px 17px;
+        line-height: 1.65;
+    }
+
+    .medicines-page .alert-info {
+        background-color: #eff8ff;
+        border-color: #bfdbfe;
+        color: #1e40af;
+    }
+
+    .medicines-page .alert-warning {
+        background-color: #fffbeb;
+        border-color: #fde68a;
+        color: #92400e;
+    }
+
+    .medicines-page .alert-danger {
+        background-color: #fff1f2;
+        border-color: #fecdd3;
+        color: #b91c1c;
+    }
+
+    .medicines-page .alert-success {
+        background-color: #f0fdf4;
+        border-color: #bbf7d0;
+        color: #166534;
+    }
+
+    .medicines-page .alert h6 {
+        font-size: 0.92rem;
+    }
+
+    .medicines-page .alert ul li {
+        padding-left: 2px;
+    }
+
+
+    /* ================================================
+   16. MEDICINE PROFILE
+   ================================================ */
+
+    .medicines-page .rounded-circle.bg-primary-subtle,
+    .medicines-page .rounded-4.bg-primary-subtle,
+    .medicines-page .rounded-3.bg-primary-subtle {
+        background-color: rgba(23, 105, 170, 0.12) !important;
+        color: var(--med-primary) !important;
+    }
+
+    .medicines-page #previewName {
+        overflow-wrap: anywhere;
+        font-size: 1.15rem;
+    }
+
+    .medicines-page #previewGeneric,
+    .medicines-page #previewBatch {
+        overflow-wrap: anywhere;
+    }
+
+    .medicines-page .border {
+        border-color: var(--med-border) !important;
+    }
+
+
+    /* ================================================
+   17. PRICING AND LIVE SUMMARY
+   ================================================ */
+
+    .medicines-page #summaryPurchase,
+    .medicines-page #summarySelling,
+    .medicines-page #summaryProfit,
+    .medicines-page #summaryMargin,
+    .medicines-page #summaryQuantity,
+    .medicines-page #summaryCost,
+    .medicines-page #summaryRevenue,
+    .medicines-page #summaryTotalProfit {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .medicines-page #summaryTotalProfit {
+        font-size: 1.65rem;
+        letter-spacing: -0.04em;
+        overflow-wrap: anywhere;
+    }
+
+    .medicines-page .rounded-3.bg-success-subtle:not(.badge) {
+        border: 1px solid rgba(22, 163, 74, 0.16);
+    }
+
+    .medicines-page .rounded-3.bg-danger-subtle:not(.badge) {
+        border: 1px solid rgba(239, 68, 68, 0.16);
+    }
+
+    .medicines-page #profitBox {
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+
+    /* ================================================
+   18. DELETE CONFIRMATION
+   ================================================ */
+
+    .medicines-page #deleteMedicineForm .form-check {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .medicines-page #deleteButton {
+        min-width: 185px;
+    }
+
+    .medicines-page .rounded-circle.bg-danger-subtle {
+        background-color: #fee2e2 !important;
+    }
+
+    .medicines-page .rounded-circle.bg-warning-subtle {
+        background-color: #fef3c7 !important;
+    }
+
+
+    /* ================================================
+   19. KEYBOARD ACCESSIBILITY
+   ================================================ */
+
+    .medicines-page .btn:focus-visible,
+    .medicines-page .form-check-input:focus-visible {
+        outline: 2px solid var(--med-primary);
+        outline-offset: 3px;
+    }
+
+    .medicines-page .btn-sm:focus-visible {
+        outline-offset: 2px;
+    }
+
+
+/* ================================================
+   20. DARK MODE VARIABLES
+   ================================================ */
+
+[data-bs-theme="dark"] .medicines-page {
+    --med-muted: #94a3b8;
+    --med-blue-bg: rgba(37, 99, 235, 0.13);
+    --med-blue-border: rgba(96, 165, 250, 0.3);
+    --med-blue-text: #93c5fd;
+    --med-blue-hover: rgba(37, 99, 235, 0.23);
+    --med-yellow-bg: rgba(245, 158, 11, 0.12);
+    --med-yellow-border: rgba(245, 158, 11, 0.3);
+    --med-yellow-text: #fcd34d;
+    --med-yellow-hover: rgba(245, 158, 11, 0.2);
+    --med-red-bg: rgba(239, 68, 68, 0.12);
+    --med-red-border: rgba(248, 113, 113, 0.3);
+    --med-red-text: #fca5a5;
+    --med-red-hover: rgba(239, 68, 68, 0.2);
+    --med-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+    /* ================================================
+   21. DARK MODE COMPONENTS
+   ================================================ */
+
+    [data-bs-theme="dark"] .medicines-page .text-primary {
+        color: #60a5fa !important;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .table {
+        --bs-table-hover-bg: rgba(96, 165, 250, 0.07);
+        --bs-table-striped-bg: rgba(255, 255, 255, 0.025);
+    }
+
+    [data-bs-theme="dark"] .medicines-page .form-control:focus,
+    [data-bs-theme="dark"] .medicines-page .form-select:focus {
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12);
+    }
+
+    [data-bs-theme="dark"] .medicines-page .bg-primary-subtle {
+        background-color: rgba(37, 99, 235, 0.15) !important;
+        color: #93c5fd !important;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .bg-success-subtle {
+        background-color: rgba(22, 163, 74, 0.15) !important;
+        color: #86efac !important;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .bg-warning-subtle {
+        background-color: rgba(245, 158, 11, 0.15) !important;
+        color: #fcd34d !important;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .bg-danger-subtle {
+        background-color: rgba(239, 68, 68, 0.15) !important;
+        color: #fca5a5 !important;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .bg-secondary-subtle {
+        background-color: rgba(148, 163, 184, 0.12) !important;
+        color: #cbd5e1 !important;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .alert-info {
+        background-color: rgba(37, 99, 235, 0.1);
+        border-color: rgba(96, 165, 250, 0.25);
+        color: #bfdbfe;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .alert-warning {
+        background-color: rgba(245, 158, 11, 0.1);
+        border-color: rgba(245, 158, 11, 0.25);
+        color: #fde68a;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .alert-danger {
+        background-color: rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.25);
+        color: #fecaca;
+    }
+
+    [data-bs-theme="dark"] .medicines-page .alert-success {
+        background-color: rgba(22, 163, 74, 0.1);
+        border-color: rgba(22, 163, 74, 0.25);
+        color: #bbf7d0;
+    }
+
+
+/* ================================================
+   22. SCROLLBAR
+   ================================================ */
+
+.medicines-page .table-responsive::-webkit-scrollbar {
+    height: 7px;
+}
+
+.medicines-page .table-responsive::-webkit-scrollbar-track {
+    background-color: var(--med-background);
+}
+
+.medicines-page .table-responsive::-webkit-scrollbar-thumb {
+    background-color: #94a3b8;
+    border-radius: 10px;
+}
+
+    .medicines-page .table-responsive::-webkit-scrollbar-thumb:hover {
+        background-color: #64748b;
+    }
+
+
+/* ================================================
+   23. TABLET RESPONSIVE DESIGN
+   ================================================ */
+
+@media (max-width: 1199.98px) {
+
+    .medicines-page .table {
+        min-width: 1050px;
+    }
+
+    .medicines-page .card.h-100 .card-body {
+        padding: 15px;
+    }
+
+    .medicines-page .card.h-100 h3 {
+        font-size: 1.45rem;
+    }
+}
+
+
+/* ================================================
+   24. MOBILE RESPONSIVE DESIGN
+   ================================================ */
+
+@media (max-width: 767.98px) {
+
+    .medicines-page h3 {
+        font-size: 1.35rem;
+    }
+
+    .medicines-page .card {
+        border-radius: 10px;
+    }
+
+    .medicines-page .card-body.p-4,
+    .medicines-page .card-body.p-lg-5 {
+        padding: 16px !important;
+    }
+
+    .medicines-page .card-header {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .medicines-page .card.h-100 .card-body {
+        padding: 13px;
+    }
+
+    .medicines-page .row.g-3 > div > .card.h-100 {
+        min-height: 120px;
+    }
+
+    .medicines-page .btn {
+        font-size: 0.82rem;
+        padding: 9px 12px;
+    }
+
+    .medicines-page .table .btn-sm {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+    }
+
+    .medicines-page .form-control,
+    .medicines-page .form-select {
+        font-size: 16px;
+    }
+
+    .medicines-page #deleteButton {
+        min-width: 0;
+    }
+}
+
+
+/* ================================================
+   25. REDUCED MOTION SUPPORT
+   ================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .medicines-page *,
+    .medicines-page *::before,
+    .medicines-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .medicines-page .card.h-100:hover {
+        transform: none;
+    }
+}
+
+
+/* ================================================
+   END - Medicines Module
+   ================================================ */

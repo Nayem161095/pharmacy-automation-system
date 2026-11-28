@@ -1,0 +1,683 @@
+﻿@model IEnumerable<PharmacyAutomationSystem.Models.Medicine>
+
+@{
+    ViewData["Title"] = "Medicines Management";
+
+    var medicines = Model.ToList();
+    var today = DateTime.Today;
+
+    var categories = ViewBag.Categories as IEnumerable<string>
+                     ?? Enumerable.Empty<string>();
+
+    string search = ViewBag.Search as string ?? "";
+    string category = ViewBag.Category as string ?? "";
+    string stock = ViewBag.Stock as string ?? "";
+    string expiry = ViewBag.Expiry as string ?? "";
+}
+
+<link rel="stylesheet" href="~/css/medicines.css" asp-append-version="true" />
+
+<div class="medicines-page">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-wrap align-items-center
+        justify-content-between gap-3 mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">
+                <i class="bi bi-capsule text-primary me-2"></i>
+                Medicines Management
+            </h3>
+
+            <p class="text-muted mb-0">
+                Manage medicines, inventory levels and expiry dates.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary px-4">
+            <i class="bi bi-plus-lg me-2"></i>
+            Add Medicine
+        </a>
+
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["Success"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+    }
+
+    <!-- ERROR MESSAGE -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+    }
+
+    <!-- STATISTICS -->
+    <div class="row g-3 mb-4">
+
+        <!-- TOTAL MEDICINES -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <div class="text-primary fs-4 mb-2">
+                        <i class="bi bi-capsule-pill"></i>
+                    </div>
+
+                    <div class="text-muted small">
+                        Total Medicines
+                    </div>
+
+                    <h3 class="fw-bold mb-0">
+                        @ViewBag.TotalMedicines
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- IN STOCK -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <div class="text-success fs-4 mb-2">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <div class="text-muted small">
+                        In Stock
+                    </div>
+
+                    <h3 class="fw-bold mb-0">
+                        @ViewBag.InStock
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- LOW STOCK -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <div class="text-warning fs-4 mb-2">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+
+                    <div class="text-muted small">
+                        Low Stock
+                    </div>
+
+                    <h3 class="fw-bold mb-0">
+                        @ViewBag.LowStock
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- OUT OF STOCK -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <div class="text-danger fs-4 mb-2">
+                        <i class="bi bi-box"></i>
+                    </div>
+
+                    <div class="text-muted small">
+                        Out of Stock
+                    </div>
+
+                    <h3 class="fw-bold mb-0">
+                        @ViewBag.OutOfStock
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPIRED -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <div class="text-danger fs-4 mb-2">
+                        <i class="bi bi-calendar-x"></i>
+                    </div>
+
+                    <div class="text-muted small">
+                        Expired
+                    </div>
+
+                    <h3 class="fw-bold mb-0">
+                        @ViewBag.Expired
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- NEAR EXPIRY -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <div class="text-warning fs-4 mb-2">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+
+                    <div class="text-muted small">
+                        Near Expiry
+                    </div>
+
+                    <h3 class="fw-bold mb-0">
+                        @ViewBag.NearExpiry
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form asp-controller="Medicines"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- SEARCH -->
+                    <div class="col-12 col-lg-4">
+
+                        <label class="form-label fw-semibold">
+                            Search Medicine
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input type="search"
+                                   name="search"
+                                   value="@search"
+                                   class="form-control"
+                                   placeholder="Name, generic or batch..." />
+
+                        </div>
+
+                    </div>
+
+                    <!-- CATEGORY -->
+                    <div class="col-6 col-lg-2">
+
+                        <label class="form-label fw-semibold">
+                            Category
+                        </label>
+
+                        <select name="category"
+                                class="form-select">
+
+                            <option value="">
+                                All Categories
+                            </option>
+
+                            @foreach (var item in categories)
+                            {
+                                <option value="@item"
+                                        selected="@(category == item)">
+                                    @item
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <!-- STOCK -->
+                    <div class="col-6 col-lg-2">
+
+                        <label class="form-label fw-semibold">
+                            Stock Status
+                        </label>
+
+                        <select name="stock"
+                                class="form-select">
+
+                            <option value="">
+                                All Stock
+                            </option>
+
+                            <option value="in-stock"
+                                    selected="@(stock == "in-stock")">
+                                Normal Stock
+                            </option>
+
+                            <option value="low-stock"
+                                    selected="@(stock == "low-stock")">
+                                Low Stock
+                            </option>
+
+                            <option value="out-of-stock"
+                                    selected="@(stock == "out-of-stock")">
+                                Out of Stock
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- EXPIRY -->
+                    <div class="col-6 col-lg-2">
+
+                        <label class="form-label fw-semibold">
+                            Expiry Status
+                        </label>
+
+                        <select name="expiry"
+                                class="form-select">
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            <option value="valid"
+                                    selected="@(expiry == "valid")">
+                                Valid
+                            </option>
+
+                            <option value="near-expiry"
+                                    selected="@(expiry == "near-expiry")">
+                                Near Expiry
+                            </option>
+
+                            <option value="expired"
+                                    selected="@(expiry == "expired")">
+                                Expired
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- FILTER BUTTONS -->
+                    <div class="col-6 col-lg-2">
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary flex-grow-1">
+
+                                <i class="bi bi-funnel me-1"></i>
+                                Filter
+
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary"
+                               title="Reset filters">
+
+                                <i class="bi bi-arrow-clockwise"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- MEDICINES TABLE -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-transparent py-3">
+
+            <div class="d-flex align-items-center
+                justify-content-between">
+
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-list-ul me-2"></i>
+                    Medicine List
+                </h5>
+
+                <span class="badge bg-primary">
+                    @medicines.Count Records
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="ps-3">#</th>
+                        <th>Medicine</th>
+                        <th>Category</th>
+                        <th>Batch No.</th>
+                        <th>Purchase Price</th>
+                        <th>Selling Price</th>
+                        <th>Quantity</th>
+                        <th>Stock Status</th>
+                        <th>Expiry Date</th>
+                        <th>Supplier</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (medicines.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="11"
+                                class="text-center py-5">
+
+                                <div class="text-muted fs-1 mb-3">
+                                    <i class="bi bi-inbox"></i>
+                                </div>
+
+                                <h5>No medicines found</h5>
+
+                                <p class="text-muted">
+                                    Add a new medicine or change
+                                    your search filters.
+                                </p>
+
+                                <a asp-action="Create"
+                                   class="btn btn-primary">
+
+                                    <i class="bi bi-plus-lg me-1"></i>
+                                    Add Medicine
+
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int serial = 1;
+
+                        @foreach (var medicine in medicines)
+                        {
+                            var remainingDays =
+                                (medicine.ExpiryDate.Date - today).Days;
+
+                            <tr>
+
+                                <!-- SERIAL -->
+                                <td class="ps-3 text-muted">
+                                    @(serial++)
+                                </td>
+
+                                <!-- MEDICINE NAME -->
+                                <td>
+
+                                    <div class="d-flex align-items-center gap-2">
+
+                                        <div class="rounded-3 p-2
+                                            bg-primary-subtle
+                                            text-primary">
+
+                                            <i class="bi bi-capsule fs-5"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <div class="fw-semibold">
+                                                @medicine.Name
+                                            </div>
+
+                                            <small class="text-muted">
+
+                                                @(string.IsNullOrWhiteSpace(
+                                                    medicine.GenericName)
+                                                    ? "-"
+                                                    : medicine.GenericName)
+
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- CATEGORY -->
+                                <td>
+
+                                    <span class="badge bg-secondary-subtle
+                                        text-secondary-emphasis">
+
+                                        @(medicine.Category ?? "-")
+
+                                    </span>
+
+                                </td>
+
+                                <!-- BATCH -->
+                                <td class="text-nowrap">
+                                    @medicine.BatchNumber
+                                </td>
+
+                                <!-- PURCHASE PRICE -->
+                                <td class="text-nowrap">
+                                    ৳ @medicine.PurchasePrice.ToString("N2")
+                                </td>
+
+                                <!-- SELLING PRICE -->
+                                <td class="fw-semibold text-nowrap">
+                                    ৳ @medicine.SellingPrice.ToString("N2")
+                                </td>
+
+                                <!-- QUANTITY -->
+                                <td>
+                                    <span class="fw-bold">
+                                        @medicine.Quantity
+                                    </span>
+                                </td>
+
+                                <!-- STOCK STATUS -->
+                                <td class="text-nowrap">
+
+                                    @if (medicine.Quantity <= 0)
+                                    {
+                                        <span class="badge bg-danger-subtle
+                                            text-danger-emphasis">
+
+                                            <i class="bi bi-x-circle me-1"></i>
+                                            Out of Stock
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success-subtle
+                                            text-success-emphasis">
+
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            In Stock
+
+                                        </span>
+
+                                        @if (medicine.Quantity <= medicine.ReorderLevel)
+                                        {
+                                            <div class="mt-1">
+
+                                                <span class="badge bg-warning-subtle
+                                                    text-warning-emphasis">
+
+                                                    <i class="bi bi-exclamation-triangle me-1"></i>
+                                                    Low Stock
+
+                                                </span>
+
+                                            </div>
+                                        }
+                                    }
+
+                                </td>
+
+                                <!-- EXPIRY DATE -->
+                                <td class="text-nowrap">
+
+                                    <div>
+                                        @medicine.ExpiryDate.ToString("dd MMM yyyy")
+                                    </div>
+
+                                    @if (remainingDays < 0)
+                                    {
+                                        <span class="badge bg-danger-subtle
+                                            text-danger-emphasis mt-1">
+
+                                            Expired
+
+                                        </span>
+                                    }
+                                    else if (remainingDays <= 30)
+                                    {
+                                        <span class="badge bg-warning-subtle
+                                            text-warning-emphasis mt-1">
+
+                                            @remainingDays days left
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success-subtle
+                                            text-success-emphasis mt-1">
+
+                                            Valid
+
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <!-- SUPPLIER -->
+                                <td>
+                                    @(medicine.Supplier?.Name ?? "-")
+                                </td>
+
+                                <!-- ACTION BUTTONS -->
+                                <td>
+
+                                    <div class="d-flex justify-content-center
+                                        gap-1">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@medicine.MedicineId"
+                                           class="btn btn-sm btn-outline-primary"
+                                           title="View Medicine"
+                                           aria-label="View Medicine">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@medicine.MedicineId"
+                                           class="btn btn-sm btn-outline-warning"
+                                           title="Edit Medicine"
+                                           aria-label="Edit Medicine">
+
+                                            <i class="bi bi-pencil-square"></i>
+
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@medicine.MedicineId"
+                                           class="btn btn-sm btn-outline-danger"
+                                           title="Delete Medicine"
+                                           aria-label="Delete Medicine">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- TABLE FOOTER -->
+        <div class="card-footer bg-transparent py-3">
+
+            <small class="text-muted">
+                Showing @medicines.Count of
+                @ViewBag.TotalMedicines medicines
+            </small>
+
+        </div>
+
+    </div>
+
+    <!-- INFORMATION -->
+    <div class="alert alert-info mt-4 mb-0">
+
+        <i class="bi bi-info-circle me-2"></i>
+
+        <strong>Inventory Notice:</strong>
+
+        Medicines reaching their reorder level are marked
+        as low stock. Medicines expiring within 30 days
+        are marked with an expiry warning.
+
+    </div>
+
+</div>
