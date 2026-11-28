@@ -1,37 +1,184 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var userName = User.Identity?.Name ?? "Admin";
+    var userInitial = !string.IsNullOrEmpty(userName) ? userName[0].ToString().ToUpper() : "A";
+}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Pharmacy Automation</title>
+    <title>@ViewData["Title"] - Zahir Pharma</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>
+        (function () {
+            const theme = localStorage.getItem('medidesk-theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-semibold" asp-controller="Dashboard" asp-action="Index">Pharmacy Automation</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Medicines" asp-action="Index">Medicines</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Sales" asp-action="Index">Sales</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Suppliers" asp-action="Index">Suppliers</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="StockEntries" asp-action="Index">Stock</a></li>
-                </ul>
+    <div class="d-flex min-vh-100">
+        <!-- Desktop Dark Navy Sidebar (Zahir Pharma Brand) -->
+        <aside class="md-sidebar d-none d-lg-flex flex-column">
+            <div class="md-brand text-center">
+                <a asp-controller="Dashboard" asp-action="Index" class="text-decoration-none d-inline-flex flex-column align-items-center">
+                    <div class="mb-2 p-2 rounded-3 bg-white bg-opacity-10 d-inline-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="14" y="5" width="8" height="26" rx="2" fill="#13A89E" />
+                            <rect x="5" y="14" width="26" height="8" rx="2" fill="#13A89E" />
+                            <path d="M11 25C11 25 14 11 22 11C25 11 26 13 25 16C23.5 20.5 13 22 11 25Z" fill="#1769AA" />
+                            <path d="M12 11L24 25" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                            <circle cx="18" cy="18" r="3" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+                    <div class="md-brand-title">Zahir Pharma</div>
+                    <div class="md-brand-sub">Automation System</div>
+                </a>
+            </div>
+
+            <nav class="flex-grow-1 mt-2">
+                <a class="md-nav-link @(currentController == "Dashboard" ? "active" : "")"
+                   asp-controller="Dashboard" asp-action="Index">
+                    <i class="bi bi-house-door"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="md-nav-link @(currentController == "Sales" ? "active" : "")"
+                   asp-controller="Sales" asp-action="Index">
+                    <i class="bi bi-cart3"></i>
+                    <span>Sales &amp; Billing</span>
+                </a>
+                <a class="md-nav-link @(currentController == "Medicines" ? "active" : "")"
+                   asp-controller="Medicines" asp-action="Index">
+                    <i class="bi bi-capsule"></i>
+                    <span>Medicines</span>
+                </a>
+                <a class="md-nav-link @(currentController == "Stock" ? "active" : "")"
+                   asp-controller="Stock" asp-action="History">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Stock Entries</span>
+                </a>
+                <a class="md-nav-link @(currentController == "Suppliers" ? "active" : "")"
+                   asp-controller="Suppliers" asp-action="Index">
+                    <i class="bi bi-people"></i>
+                    <span>Suppliers</span>
+                </a>
+            </nav>
+
+            <div class="p-3 border-top border-white border-opacity-10 text-center" style="font-size: 0.72rem; color: rgba(255,255,255,0.45);">
+                ZP v1.0 &middot; Visual Programming
+            </div>
+        </aside>
+
+        <!-- Mobile Offcanvas Sidebar -->
+        <div class="offcanvas offcanvas-start text-white" style="background-color: var(--md-sidebar-bg); width: 260px;" tabindex="-1" id="mobileSidebar">
+            <div class="offcanvas-header border-bottom border-white border-opacity-10">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="p-1 rounded bg-white bg-opacity-10">
+                        <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+                            <rect x="14" y="5" width="8" height="26" rx="2" fill="#13A89E" />
+                            <rect x="5" y="14" width="26" height="8" rx="2" fill="#13A89E" />
+                            <path d="M12 11L24 25" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                            <circle cx="18" cy="18" r="3" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+                    <span class="fw-bold fs-5">Zahir Pharma</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body px-0">
+                <a class="md-nav-link @(currentController == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-house-door"></i> Dashboard</a>
+                <a class="md-nav-link @(currentController == "Sales" ? "active" : "")" asp-controller="Sales" asp-action="Index"><i class="bi bi-cart3"></i> Sales &amp; Billing</a>
+                <a class="md-nav-link @(currentController == "Medicines" ? "active" : "")" asp-controller="Medicines" asp-action="Index"><i class="bi bi-capsule"></i> Medicines</a>
+                <a class="md-nav-link @(currentController == "Stock" ? "active" : "")" asp-controller="Stock" asp-action="History"><i class="bi bi-box-seam"></i> Stock Entries</a>
+                <a class="md-nav-link @(currentController == "Suppliers" ? "active" : "")" asp-controller="Suppliers" asp-action="Index"><i class="bi bi-people"></i> Suppliers</a>
             </div>
         </div>
-    </nav>
-    <main class="container py-4">
-        @RenderBody()
-    </main>
-    <footer class="border-top py-3 text-muted">
-        <div class="container small">Pharmacy Automation System · Visual Programming Course</div>
-    </footer>
+
+        <!-- Main Content Area -->
+        <div class="d-flex flex-column flex-grow-1 min-w-0">
+            <header class="md-topbar d-flex align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn md-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Open menu">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <span class="fw-semibold d-lg-none">Zahir Pharma</span>
+                    <span class="text-muted small d-none d-lg-inline">Zahir Pharma Automation System</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 ms-auto">
+                    <div class="md-search-box d-none d-md-block">
+                        <i class="bi bi-search"></i>
+                        <input type="search" class="form-control form-control-sm" placeholder="Search medicines, suppliers..." aria-label="Search" />
+                    </div>
+
+                    <button type="button" id="themeToggle" class="md-icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle color theme">
+                        <i class="bi bi-moon" id="themeIcon"></i>
+                    </button>
+
+                    <a asp-controller="Medicines" asp-action="Index" class="md-icon-btn text-decoration-none" title="Stock Alerts" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="md-notif-badge">2</span>
+                    </a>
+
+                    <div class="md-avatar" title="Signed in as @userName">@userInitial</div>
+
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="md-icon-btn text-danger" title="Sign Out" aria-label="Sign Out">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="flex-grow-1 px-3 px-lg-4 py-3">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show py-2 small" role="alert">
+                        @TempData["Success"]
+                        <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show py-2 small" role="alert">
+                        @TempData["Error"]
+                        <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+
+            <footer class="px-3 px-lg-4 py-3 text-muted small d-flex flex-wrap justify-content-between align-items-center border-top gap-2" style="border-color: var(--md-border) !important;">
+                <span class="fw-medium text-body-secondary">Zahir Pharma Automation System</span>
+                <span class="text-muted">Developed By <strong class="text-body-secondary">Team NanoBytes</strong> (Visual Programming)</span>
+            </footer>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const btn = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeIcon');
+
+            function updateIcon(theme) {
+                icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+            }
+
+            updateIcon(document.documentElement.getAttribute('data-bs-theme') || 'light');
+
+            btn.addEventListener('click', function () {
+                const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-bs-theme', next);
+                localStorage.setItem('medidesk-theme', next);
+                updateIcon(next);
+            });
+        })();
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
