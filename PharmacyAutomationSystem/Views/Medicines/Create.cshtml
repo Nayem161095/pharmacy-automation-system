@@ -1,0 +1,887 @@
+﻿@model PharmacyAutomationSystem.Models.Medicine
+
+@{
+    ViewData["Title"] = "Add Medicine";
+}
+
+<link rel="stylesheet" href="~/css/medicines.css" asp-append-version="true" />
+
+<div class="medicines-page">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-wrap align-items-center
+        justify-content-between gap-3 mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">
+                <i class="bi bi-plus-circle text-primary me-2"></i>
+                Add Medicine
+            </h3>
+
+            <p class="text-muted mb-0">
+                Register a new medicine in the pharmacy inventory.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Medicines
+
+        </a>
+
+    </div>
+
+    <!-- ADD MEDICINE FORM -->
+    <form asp-controller="Medicines"
+          asp-action="Create"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <!-- BASIC INFORMATION -->
+                <div class="card shadow-sm mb-4">
+
+                    <div class="card-header bg-transparent py-3">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-capsule text-primary me-2"></i>
+                            Medicine Information
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="row g-3">
+
+                            <!-- MEDICINE NAME -->
+                            <div class="col-md-6">
+
+                                <label asp-for="Name"
+                                       class="form-label fw-semibold">
+
+                                    Medicine Name
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <input asp-for="Name"
+                                       class="form-control"
+                                       maxlength="150"
+                                       placeholder="e.g. Napa Extend 665mg"
+                                       required />
+
+                                <span asp-validation-for="Name"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- GENERIC NAME -->
+                            <div class="col-md-6">
+
+                                <label asp-for="GenericName"
+                                       class="form-label fw-semibold">
+                                    Generic Name
+                                </label>
+
+                                <input asp-for="GenericName"
+                                       class="form-control"
+                                       maxlength="150"
+                                       placeholder="e.g. Paracetamol" />
+
+                                <span asp-validation-for="GenericName"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- CATEGORY -->
+                            <div class="col-md-6">
+
+                                <label asp-for="Category"
+                                       class="form-label fw-semibold">
+                                    Category
+                                </label>
+
+                                <input asp-for="Category"
+                                       class="form-control"
+                                       list="medicineCategories"
+                                       maxlength="80"
+                                       placeholder="Select or enter category" />
+
+                                <datalist id="medicineCategories">
+                                    <option value="Tablet"></option>
+                                    <option value="Capsule"></option>
+                                    <option value="Syrup"></option>
+                                    <option value="Injection"></option>
+                                    <option value="Cream"></option>
+                                    <option value="Ointment"></option>
+                                    <option value="Gel"></option>
+                                    <option value="Drops"></option>
+                                    <option value="Inhaler"></option>
+                                    <option value="Powder"></option>
+                                    <option value="Suspension"></option>
+                                    <option value="Solution"></option>
+                                    <option value="Suppository"></option>
+                                    <option value="Other"></option>
+                                </datalist>
+
+                                <span asp-validation-for="Category"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- BATCH NUMBER -->
+                            <div class="col-md-6">
+
+                                <label asp-for="BatchNumber"
+                                       class="form-label fw-semibold">
+
+                                    Batch Number
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <input asp-for="BatchNumber"
+                                       class="form-control"
+                                       maxlength="80"
+                                       placeholder="e.g. BATCH-104"
+                                       required />
+
+                                <span asp-validation-for="BatchNumber"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- SUPPLIER -->
+                            <div class="col-md-6">
+
+                                <label asp-for="SupplierId"
+                                       class="form-label fw-semibold">
+                                    Supplier
+                                </label>
+
+                                <select asp-for="SupplierId"
+                                        asp-items="ViewBag.Suppliers"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Select Supplier (Optional)
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="SupplierId"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- EXPIRY DATE -->
+                            <div class="col-md-6">
+
+                                <label asp-for="ExpiryDate"
+                                       class="form-label fw-semibold">
+
+                                    Expiry Date
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <input asp-for="ExpiryDate"
+                                       type="date"
+                                       class="form-control"
+                                       required />
+
+                                <span asp-validation-for="ExpiryDate"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRICING INFORMATION -->
+                <div class="card shadow-sm mb-4">
+
+                    <div class="card-header bg-transparent py-3">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-cash-stack text-primary me-2"></i>
+                            Pricing Information
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="row g-3">
+
+                            <!-- PURCHASE PRICE -->
+                            <div class="col-md-6">
+
+                                <label asp-for="PurchasePrice"
+                                       class="form-label fw-semibold">
+
+                                    Purchase Price
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ৳
+                                    </span>
+
+                                    <input asp-for="PurchasePrice"
+                                           type="number"
+                                           step="0.01"
+                                           min="0"
+                                           max="9999999"
+                                           class="form-control"
+                                           required />
+
+                                </div>
+
+                                <span asp-validation-for="PurchasePrice"
+                                      class="text-danger small">
+                                </span>
+
+                                <small class="text-muted">
+                                    Purchase cost per unit.
+                                </small>
+
+                            </div>
+
+                            <!-- SELLING PRICE -->
+                            <div class="col-md-6">
+
+                                <label asp-for="SellingPrice"
+                                       class="form-label fw-semibold">
+
+                                    Selling Price
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ৳
+                                    </span>
+
+                                    <input asp-for="SellingPrice"
+                                           type="number"
+                                           step="0.01"
+                                           min="0"
+                                           max="9999999"
+                                           class="form-control"
+                                           required />
+
+                                </div>
+
+                                <span asp-validation-for="SellingPrice"
+                                      class="text-danger small">
+                                </span>
+
+                                <small class="text-muted">
+                                    Selling price per unit.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- STOCK INFORMATION -->
+                <div class="card shadow-sm mb-4">
+
+                    <div class="card-header bg-transparent py-3">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-box-seam text-primary me-2"></i>
+                            Stock Information
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="row g-3">
+
+                            <!-- INITIAL QUANTITY -->
+                            <div class="col-md-6">
+
+                                <label asp-for="Quantity"
+                                       class="form-label fw-semibold">
+
+                                    Initial Quantity
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <input asp-for="Quantity"
+                                       type="number"
+                                       min="0"
+                                       step="1"
+                                       class="form-control"
+                                       required />
+
+                                <span asp-validation-for="Quantity"
+                                      class="text-danger small">
+                                </span>
+
+                                <small class="text-muted">
+                                    Initial available stock quantity.
+                                </small>
+
+                            </div>
+
+                            <!-- REORDER LEVEL -->
+                            <div class="col-md-6">
+
+                                <label asp-for="ReorderLevel"
+                                       class="form-label fw-semibold">
+
+                                    Reorder Level
+                                    <span class="text-danger">*</span>
+
+                                </label>
+
+                                <input asp-for="ReorderLevel"
+                                       type="number"
+                                       min="0"
+                                       step="1"
+                                       class="form-control"
+                                       required />
+
+                                <span asp-validation-for="ReorderLevel"
+                                      class="text-danger small">
+                                </span>
+
+                                <small class="text-muted">
+                                    Minimum stock level before a warning.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FORM ACTIONS -->
+                <div class="card shadow-sm">
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-end
+                            flex-wrap gap-2">
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary px-4">
+
+                                <i class="bi bi-x-lg me-2"></i>
+                                Cancel
+
+                            </a>
+
+                            <button type="reset"
+                                    class="btn btn-outline-warning px-4">
+
+                                <i class="bi bi-arrow-clockwise me-2"></i>
+                                Reset
+
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4">
+
+                                <i class="bi bi-check-circle me-2"></i>
+                                Save Medicine
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <div class="col-lg-4">
+
+                <!-- MEDICINE SUMMARY -->
+                <div class="card shadow-sm mb-4">
+
+                    <div class="card-header bg-transparent py-3">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-calculator text-primary me-2"></i>
+                            Medicine Summary
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span class="text-muted">
+                                Purchase Price
+                            </span>
+
+                            <strong id="summaryPurchase">
+                                ৳ 0.00
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span class="text-muted">
+                                Selling Price
+                            </span>
+
+                            <strong id="summarySelling">
+                                ৳ 0.00
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span class="text-muted">
+                                Profit per Unit
+                            </span>
+
+                            <strong id="summaryProfit"
+                                    class="text-success">
+                                ৳ 0.00
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span class="text-muted">
+                                Profit Margin
+                            </span>
+
+                            <strong id="summaryMargin">
+                                0.00%
+                            </strong>
+
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span class="text-muted">
+                                Initial Quantity
+                            </span>
+
+                            <strong id="summaryQuantity">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span class="text-muted">
+                                Total Stock Cost
+                            </span>
+
+                            <strong id="summaryCost">
+                                ৳ 0.00
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span class="text-muted">
+                                Total Selling Value
+                            </span>
+
+                            <strong id="summaryRevenue">
+                                ৳ 0.00
+                            </strong>
+
+                        </div>
+
+                        <div class="rounded-3 bg-success-subtle
+                            text-success-emphasis p-3">
+
+                            <small>
+                                Estimated Gross Profit
+                            </small>
+
+                            <h4 id="summaryTotalProfit"
+                                class="fw-bold mb-0 mt-1">
+
+                                ৳ 0.00
+
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- STOCK STATUS PREVIEW -->
+                <div class="card shadow-sm mb-4">
+
+                    <div class="card-header bg-transparent py-3">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-activity text-primary me-2"></i>
+                            Status Preview
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-center
+                            justify-content-between mb-3">
+
+                            <span>Stock Status</span>
+
+                            <span id="previewStock"
+                                  class="badge bg-danger-subtle
+                                text-danger-emphasis">
+
+                                Out of Stock
+
+                            </span>
+
+                        </div>
+
+                        <div class="d-flex align-items-center
+                            justify-content-between">
+
+                            <span>Expiry Status</span>
+
+                            <span id="previewExpiry"
+                                  class="badge bg-secondary-subtle
+                                text-secondary-emphasis">
+
+                                Not Selected
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- HELP INFORMATION -->
+                <div class="alert alert-info">
+
+                    <h6 class="fw-bold">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Important Information
+                    </h6>
+
+                    <ul class="small mb-0 ps-3">
+
+                        <li class="mb-2">
+                            Fields marked with * are required.
+                        </li>
+
+                        <li class="mb-2">
+                            Enter the correct medicine batch number.
+                        </li>
+
+                        <li class="mb-2">
+                            Different batches of the same medicine
+                            should be registered separately.
+                        </li>
+
+                        <li class="mb-2">
+                            Medicines expiring within 30 days
+                            will display an expiry warning.
+                        </li>
+
+                        <li>
+                            Future stock changes should be managed
+                            through the Stock Entries module.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const purchaseInput =
+                document.getElementById("PurchasePrice");
+
+            const sellingInput =
+                document.getElementById("SellingPrice");
+
+            const quantityInput =
+                document.getElementById("Quantity");
+
+            const reorderInput =
+                document.getElementById("ReorderLevel");
+
+            const expiryInput =
+                document.getElementById("ExpiryDate");
+
+            function money(value) {
+
+                return "৳ " + value.toLocaleString("en-BD", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+
+            }
+
+            function updateSummary() {
+
+                const purchase =
+                    parseFloat(purchaseInput.value) || 0;
+
+                const selling =
+                    parseFloat(sellingInput.value) || 0;
+
+                const quantity =
+                    parseInt(quantityInput.value) || 0;
+
+                const profit = selling - purchase;
+
+                const margin =
+                    selling > 0
+                        ? (profit / selling) * 100
+                        : 0;
+
+                const totalCost = purchase * quantity;
+
+                const totalRevenue = selling * quantity;
+
+                const totalProfit = profit * quantity;
+
+                document.getElementById("summaryPurchase")
+                    .textContent = money(purchase);
+
+                document.getElementById("summarySelling")
+                    .textContent = money(selling);
+
+                document.getElementById("summaryProfit")
+                    .textContent = money(profit);
+
+                document.getElementById("summaryMargin")
+                    .textContent = margin.toFixed(2) + "%";
+
+                document.getElementById("summaryQuantity")
+                    .textContent = quantity;
+
+                document.getElementById("summaryCost")
+                    .textContent = money(totalCost);
+
+                document.getElementById("summaryRevenue")
+                    .textContent = money(totalRevenue);
+
+                document.getElementById("summaryTotalProfit")
+                    .textContent = money(totalProfit);
+
+                const profitElement =
+                    document.getElementById("summaryProfit");
+
+                profitElement.classList.toggle(
+                    "text-danger", profit < 0);
+
+                profitElement.classList.toggle(
+                    "text-success", profit >= 0);
+
+                const totalProfitElement =
+                    document.getElementById("summaryTotalProfit");
+
+                totalProfitElement.classList.toggle(
+                    "text-danger", totalProfit < 0);
+
+            }
+
+            function updateStockStatus() {
+
+                const quantity =
+                    parseInt(quantityInput.value) || 0;
+
+                const reorder =
+                    parseInt(reorderInput.value) || 0;
+
+                const badge =
+                    document.getElementById("previewStock");
+
+                if (quantity <= 0) {
+
+                    badge.textContent = "Out of Stock";
+
+                    badge.className =
+                        "badge bg-danger-subtle text-danger-emphasis";
+
+                } else if (quantity <= reorder) {
+
+                    badge.textContent = "Low Stock";
+
+                    badge.className =
+                        "badge bg-warning-subtle text-warning-emphasis";
+
+                } else {
+
+                    badge.textContent = "In Stock";
+
+                    badge.className =
+                        "badge bg-success-subtle text-success-emphasis";
+
+                }
+
+            }
+
+            function updateExpiryStatus() {
+
+                const badge =
+                    document.getElementById("previewExpiry");
+
+                if (!expiryInput.value) {
+
+                    badge.textContent = "Not Selected";
+
+                    badge.className =
+                        "badge bg-secondary-subtle text-secondary-emphasis";
+
+                    return;
+
+                }
+
+                const selected = expiryInput.value.split("-");
+
+                const expiry = Date.UTC(
+                    Number(selected[0]),
+                    Number(selected[1]) - 1,
+                    Number(selected[2])
+                );
+
+                const now = new Date();
+
+                const today = Date.UTC(
+                    now.getFullYear(),
+                    now.getMonth(),
+                    now.getDate()
+                );
+
+                const days = Math.round(
+                    (expiry - today) / 86400000
+                );
+
+                if (days < 0) {
+
+                    badge.textContent = "Expired";
+
+                    badge.className =
+                        "badge bg-danger-subtle text-danger-emphasis";
+
+                } else if (days <= 30) {
+
+                    badge.textContent = days + " days left";
+
+                    badge.className =
+                        "badge bg-warning-subtle text-warning-emphasis";
+
+                } else {
+
+                    badge.textContent = "Valid";
+
+                    badge.className =
+                        "badge bg-success-subtle text-success-emphasis";
+
+                }
+
+            }
+
+            purchaseInput.addEventListener(
+                "input", updateSummary);
+
+            sellingInput.addEventListener(
+                "input", updateSummary);
+
+            quantityInput.addEventListener("input", function () {
+
+                updateSummary();
+
+                updateStockStatus();
+
+            });
+
+            reorderInput.addEventListener(
+                "input", updateStockStatus);
+
+            expiryInput.addEventListener(
+                "change", updateExpiryStatus);
+
+            document.querySelector("form[asp-action], .medicines-page form")
+                .addEventListener("reset", function () {
+
+                    setTimeout(function () {
+
+                        updateSummary();
+
+                        updateStockStatus();
+
+                        updateExpiryStatus();
+
+                    }, 0);
+
+                });
+
+            updateSummary();
+
+            updateStockStatus();
+
+            updateExpiryStatus();
+
+        });
+
+    </script>
+
+}
