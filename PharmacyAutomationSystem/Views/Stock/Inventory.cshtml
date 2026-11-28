@@ -1,0 +1,45 @@
+﻿@model IEnumerable<PharmacyAutomationSystem.Models.Medicine>
+@{
+    ViewData["Title"] = "Inventory";
+}
+
+<h2>Inventory</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<p>
+    <a asp-action="Receive" class="btn btn-primary">Receive Stock</a>
+    <a asp-action="History" class="btn btn-outline-secondary">Receive History</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Medicine</th>
+            <th>Batch</th>
+            <th>Supplier</th>
+            <th>In Stock</th>
+            <th>Reorder Level</th>
+            <th>Expiry</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            var low = m.Quantity < m.ReorderLevel;
+            <tr class="@(low ? "table-danger" : "")">
+                <td>@m.Name</td>
+                <td>@m.BatchNumber</td>
+                <td>@m.Supplier?.Name</td>
+                <td class="@(low ? "text-danger fw-bold" : "")">@m.Quantity</td>
+                <td>@m.ReorderLevel</td>
+                <td>@m.ExpiryDate.ToString("yyyy-MM-dd")</td>
+                <td>@(low ? "Low stock" : "OK")</td>
+            </tr>
+        }
+    </tbody>
+</table>

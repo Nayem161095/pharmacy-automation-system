@@ -8,12 +8,22 @@ public class DashboardController(PharmacyDbContext db) : Controller
 {
     public async Task<IActionResult> Index()
     {
-        ViewBag.MedicineCount = await db.Medicines.CountAsync();
-        ViewBag.SupplierCount = await db.Suppliers.CountAsync();
-        ViewBag.LowStockCount = await db.Medicines
-            .CountAsync(m => m.Quantity <= m.ReorderLevel);
-        ViewBag.ExpiredCount = await db.Medicines
-            .CountAsync(m => m.ExpiryDate < DateTime.Today);
+        var medicineCount = await db.Medicines.CountAsync();
+        var supplierCount = await db.Suppliers.CountAsync();
+        var lowStockCount = await db.Medicines.CountAsync(m => m.Quantity <= m.ReorderLevel);
+        var expiredCount = await db.Medicines.CountAsync(m => m.ExpiryDate < DateTime.Today);
+        var healthyCount = Math.Max(0, medicineCount - lowStockCount - expiredCount);
+
+        var salesCount = await db.Sales.CountAsync();
+        var totalRevenue = await db.Sales.SumAsync(s => (decimal?)s.TotalAmount) ?? 0m;
+
+        ViewBag.MedicineCount = medicineCount;
+        ViewBag.SupplierCount = supplierCount;
+        ViewBag.LowStockCount = lowStockCount;
+        ViewBag.ExpiredCount = expiredCount;
+        ViewBag.HealthyStockCount = healthyCount;
+        ViewBag.SalesCount = salesCount;
+        ViewBag.TotalRevenue = totalRevenue;
 
         return View();
     }

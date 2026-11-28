@@ -65,6 +65,11 @@
                     <i class="bi bi-people"></i>
                     <span>Suppliers</span>
                 </a>
+                <a class="md-nav-link @(currentController == "Admins" ? "active" : "")"
+                   asp-controller="Admins" asp-action="Index">
+                    <i class="bi bi-shield-lock"></i>
+                    <span>Manage Admins</span>
+                </a>
             </nav>
 
             <div class="p-3 border-top border-white border-opacity-10 text-center" style="font-size: 0.72rem; color: rgba(255,255,255,0.45);">
@@ -94,6 +99,7 @@
                 <a class="md-nav-link @(currentController == "Medicines" ? "active" : "")" asp-controller="Medicines" asp-action="Index"><i class="bi bi-capsule"></i> Medicines</a>
                 <a class="md-nav-link @(currentController == "Stock" ? "active" : "")" asp-controller="Stock" asp-action="History"><i class="bi bi-box-seam"></i> Stock Entries</a>
                 <a class="md-nav-link @(currentController == "Suppliers" ? "active" : "")" asp-controller="Suppliers" asp-action="Index"><i class="bi bi-people"></i> Suppliers</a>
+                <a class="md-nav-link @(currentController == "Admins" ? "active" : "")" asp-controller="Admins" asp-action="Index"><i class="bi bi-shield-lock"></i> Manage Admins</a>
             </div>
         </div>
 
