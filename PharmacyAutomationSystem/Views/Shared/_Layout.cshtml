@@ -56,7 +56,7 @@
                     <span>Medicines</span>
                 </a>
                 <a class="md-nav-link @(currentController == "Stock" ? "active" : "")"
-                   asp-controller="Stock" asp-action="History">
+                   asp-controller="Stock" asp-action="Inventory">
                     <i class="bi bi-box-seam"></i>
                     <span>Stock Entries</span>
                 </a>
@@ -97,7 +97,7 @@
                 <a class="md-nav-link @(currentController == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-house-door"></i> Dashboard</a>
                 <a class="md-nav-link @(currentController == "Sales" ? "active" : "")" asp-controller="Sales" asp-action="Index"><i class="bi bi-cart3"></i> Sales &amp; Billing</a>
                 <a class="md-nav-link @(currentController == "Medicines" ? "active" : "")" asp-controller="Medicines" asp-action="Index"><i class="bi bi-capsule"></i> Medicines</a>
-                <a class="md-nav-link @(currentController == "Stock" ? "active" : "")" asp-controller="Stock" asp-action="History"><i class="bi bi-box-seam"></i> Stock Entries</a>
+                <a class="md-nav-link @(currentController == "Stock" ? "active" : "")" asp-controller="Stock" asp-action="Inventory"><i class="bi bi-box-seam"></i> Stock Entries</a>
                 <a class="md-nav-link @(currentController == "Suppliers" ? "active" : "")" asp-controller="Suppliers" asp-action="Index"><i class="bi bi-people"></i> Suppliers</a>
                 <a class="md-nav-link @(currentController == "Admins" ? "active" : "")" asp-controller="Admins" asp-action="Index"><i class="bi bi-shield-lock"></i> Manage Admins</a>
             </div>

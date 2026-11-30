@@ -8,7 +8,12 @@
 
 <table class="table table-striped">
     <thead>
-        <tr><th>Date</th><th>Supplier</th><th>Medicine</th><th>Quantity</th><th>Note</th></tr>
+        <tr>
+            <th>Date</th>
+            <th>Supplier</th>
+            <th>Medicine</th>
+            <th>Quantity</th>
+        </tr>
     </thead>
     <tbody>
         @foreach (var e in Model)
@@ -18,7 +23,6 @@
                 <td>@e.Supplier?.Name</td>
                 <td>@e.Medicine?.Name</td>
                 <td>@e.QuantityAdded</td>
-                <td>@e.Note</td>
             </tr>
         }
     </tbody>
