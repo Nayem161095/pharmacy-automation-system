@@ -20,14 +20,6 @@ namespace PharmacyAutomationSystem.Controllers
             return View(await _context.Suppliers.OrderBy(s => s.Name).ToListAsync());
         }
 
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null) return NotFound();
-            var supplier = await _context.Suppliers.FirstOrDefaultAsync(s => s.SupplierId == id);
-            if (supplier == null) return NotFound();
-            return View(supplier);
-        }
-
         public IActionResult Create() => View();
 
         [HttpPost, ValidateAntiForgeryToken]
@@ -37,28 +29,6 @@ namespace PharmacyAutomationSystem.Controllers
             if (ModelState.IsValid)
             {
                 _context.Add(supplier);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View(supplier);
-        }
-
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null) return NotFound();
-            var supplier = await _context.Suppliers.FindAsync(id);
-            if (supplier == null) return NotFound();
-            return View(supplier);
-        }
-
-        [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("SupplierId,Name,Phone,Address")] Supplier supplier)
-        {
-            if (id != supplier.SupplierId) return NotFound();
-            ValidatePhone(supplier);
-            if (ModelState.IsValid)
-            {
-                _context.Update(supplier);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
